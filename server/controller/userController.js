@@ -4,19 +4,8 @@ import { comparePasswords, hashedPasword } from "../utils/bcrypt.js";
 import generateToken from "../utils/generateToken.js";
 import postModel from "../models/postModel.js";
 
-//NOTE get all users
-const getAllUsers = async (req, res) => {
-  try {
-    const allUsers = await User.find({});
-    res.json(allUsers);
-  } catch (error) {
-    console.log("error :>> ", error);
-  }
-};
-
 //NOTE  create users
 const signup = async (req, res) => {
-  console.log("req", req.body);
   if (!req.body.email) {
     res.status(501).json({
       msg: "Error - invalid email",
@@ -28,7 +17,6 @@ const signup = async (req, res) => {
     const existingUser = await User.findOne({
       email: req.body.email,
     });
-    console.log("existingUser", existingUser);
     //if the user exists, return a response
     if (existingUser) {
       return res
@@ -36,7 +24,6 @@ const signup = async (req, res) => {
         .json({ message: "User already exists with this email" });
     } else {
       const mixedPassword = await hashedPasword(req.body.password);
-      console.log("mixedPassword", mixedPassword);
 
       const newUser = new User({
         userName: req.body.userName,
@@ -44,7 +31,10 @@ const signup = async (req, res) => {
         password: mixedPassword, //NOTE hashedPassword
       });
       const user = await newUser.save();
-      res.status(201).json({ message: "User created successfully", user });
+      res.status(201).json({
+        message: "User created successfully",
+        user: { userName: user.userName, email: user.email },
+      });
     }
   } catch (error) {
     console.log("error :>> ", error);
@@ -55,8 +45,6 @@ const signup = async (req, res) => {
 //NOTE sign in
 const login = async (req, res) => {
   // console.log("login request arrived");
-  //console.log("req.body", req.body);
-  console.log("req.body", req.body);
 
   if (!req.body.email) {
     res.status(501).json({
@@ -68,7 +56,6 @@ const login = async (req, res) => {
   //1. check if user exist in database
   try {
     const existingUser = await User.findOne({ email: req.body.email });
-    console.log("existingUser", existingUser);
 
     if (!existingUser) {
       res
@@ -159,4 +146,4 @@ const imageUpload = async (req, res) => {
   }
 };
 
-export { getAllUsers, signup, imageUpload, login };
+export { signup, imageUpload, login };

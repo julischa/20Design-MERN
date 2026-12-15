@@ -1,6 +1,5 @@
 import express from "express";
 import {
-  getAllUsers,
   imageUpload,
   login,
   signup,
@@ -9,7 +8,6 @@ import { multerUpload } from "../middlewares/multer.js";
 
 const router = express.Router();
 
-router.get("/all", getAllUsers);
 router.post("/signup", signup);
 // Create login route
 router.post("/login", login);

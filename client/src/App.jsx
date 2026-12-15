@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import Register from "./components/Register";
 import HomePage from "./pages/HomePage";
 import Redpage from "./components/Redpage";
-import Navbar from "./components/Navbar.js";
+import Navbar from "./components/Navbar";
 import Login from "./components/Login";
 import Footer from "./components/Footer";
 import { AuthContextProvider } from "./context/AuthContext";

@@ -14,7 +14,6 @@ export const AuthContextProvider = (props) => {
   const [errors, setErrors] = useState(null);
 
   const loginFunction = async (formData) => {
-    console.log("formData", formData);
     try {
       const { data } = await axios.post(
         `${serverURL}/api/user/login`,

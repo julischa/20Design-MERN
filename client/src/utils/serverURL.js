@@ -1,6 +1,6 @@
 const serverURL =
-  process.env.ENV === "production"
+  import.meta.env.PROD
     ? "https://20-design-mern.vercel.app"
-    : "http://localhost:3000";
+    : "http://localhost:5002";
 
 export { serverURL };
